@@ -1,0 +1,7 @@
+invariants:
+  - name: exactly one Go ledger row
+    query: SELECT COUNT(*) FROM refund_ledger
+    expect: {equals: 1}
+  - name: exactly one upstream refund
+    query: SELECT refunds FROM provider_check
+    expect: {equals: 1}

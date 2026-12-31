@@ -1,0 +1,8 @@
+version: 1
+advisory: true
+providers:
+  - spec: stripe
+    base_url_env: STRIPE_API_BASE
+    api_key_env: STRIPE_API_KEY
+test: [go, test, -count=1, ./...]
+sql: {file: invariants.yml}
